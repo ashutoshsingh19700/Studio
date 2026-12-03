@@ -2,7 +2,9 @@
 
 import { usePathname } from 'next/navigation';
 
-/** Public header/footer wrap every page except the admin area, which has its own shell. */
+/**
+ * Public header/footer wrap every page except the admin area, which has its own shell.
+ */
 export default function SiteChrome({
   header,
   footer,

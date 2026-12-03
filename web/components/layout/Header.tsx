@@ -1,104 +1,101 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
-import { ArrowRight, X } from 'lucide-react';
-import { bookHref, navLinks } from '@/lib/site';
-import { MenuIcon } from '@/components/ui/Icons';
-import Socials from '@/components/ui/Socials';
-import Logo from './Logo';
+import { bookHref, navLinks, site } from '@/lib/site';
+import s from '@/components/lavender.module.css';
 
-function isActive(pathname: string, href: string) {
-  return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
+export function SiteLogo({ light = false }: { light?: boolean }) {
+  return (
+    <Link href="/" className={`${s.logo} ${light ? s.logoLight : ''}`} aria-label={`${site.name}, home`}>
+      AMIT
+      <span className={s.spark} aria-hidden="true">
+        ✦
+      </span>
+      <small>PHOTOGRAPHY</small>
+    </Link>
+  );
 }
+
+const phoneDigits = site.phone.replace(/\s/g, '');
+
+const isActive = (href: string, pathname: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
 
 export default function Header() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  // lock page scroll + Esc to close while the mobile menu is open
-  useEffect(() => {
-    if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener('keydown', onKey);
-    };
-  }, [open]);
 
   return (
     <>
-      <header className={`header${scrolled ? ' is-scrolled' : ''}`}>
-        <div className="container header__inner">
-          <Logo />
-
-          <nav className="nav" aria-label="Main">
-            {navLinks.map((l) => (
-              <Link key={l.href} href={l.href} aria-current={isActive(pathname, l.href) ? 'page' : undefined}>
-                {l.label}
-              </Link>
-            ))}
-          </nav>
-
-          <Link href={bookHref} className="btn btn--peach header__cta">
-            Book a Session <ArrowRight />
+      <div className={s.announce}>
+        <div className={s.wrap}>
+          <span className={s.star}>✦</span>
+          <span>Now booking weddings for 2027</span>
+          <span className={s.sep}>|</span>
+          <Link className={s.hideSm} href={bookHref}>
+            Book a free consultation
           </Link>
+          <span className={s.sep}>|</span>
+          <a className={s.hideSm} href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">
+            WhatsApp {site.phone.replace('+91 ', '')}
+          </a>
+          <span className={s.star}>✦</span>
+        </div>
+      </div>
 
+      <header className={s.header}>
+        <div className={s.wrap}>
           <button
             type="button"
-            className="menu-btn"
-            aria-label="Open menu"
+            className={s.burger}
+            aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen(true)}
+            onClick={() => setOpen((o) => !o)}
           >
-            <MenuIcon />
+            <span />
+            <span />
+            <span />
           </button>
-        </div>
-      </header>
-
-      <div id="mobile-menu" className={`mobile-menu${open ? ' is-open' : ''}`} aria-hidden={!open} inert={!open}>
-        <div className="container mobile-menu__top">
-          <span onClick={() => setOpen(false)}>
-            <Logo />
-          </span>
-          <button type="button" className="menu-btn" aria-label="Close menu" onClick={() => setOpen(false)}>
-            <X />
-          </button>
-        </div>
-        <div className="container" style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
-          <nav className="mobile-menu__links" aria-label="Mobile">
+          <SiteLogo />
+          <nav className={s.nav} aria-label="Main">
             {navLinks.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
-                onClick={() => setOpen(false)}
-                aria-current={isActive(pathname, l.href) ? 'page' : undefined}
+                className={isActive(l.href, pathname) ? s.active : undefined}
+                aria-current={isActive(l.href, pathname) ? 'page' : undefined}
               >
                 {l.label}
               </Link>
             ))}
           </nav>
-          <div className="mobile-menu__foot">
-            <Link href={bookHref} className="btn btn--peach btn--block" onClick={() => setOpen(false)}>
-              Book a Session <ArrowRight />
+          <div className={s.headIcons}>
+            <a href={`tel:${phoneDigits}`} aria-label="Call us">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
+                <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+              </svg>
+            </a>
+            <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r=".6" fill="currentColor" />
+              </svg>
+            </a>
+            <Link href={bookHref} className={`${s.btn} ${s.headBook}`}>
+              Book a Shoot
             </Link>
-            <Socials />
           </div>
         </div>
-      </div>
+        <nav className={`${s.mobileMenu} ${open ? s.open : ''}`} aria-label="Mobile">
+          {navLinks.map((l) => (
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+      </header>
     </>
   );
 }

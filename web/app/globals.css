@@ -7,60 +7,76 @@
    Breakpoints:  640px (wide phone / tablet)  ·  1024px (desktop)
    ════════════════════════════════════════════════════════════════════════ */
 :root {
-  /* surfaces */
-  --bg: #0b0a08;
-  --bg-soft: #100e0b;
-  --card: #1b1813;
-  --card-2: #13110e;
-  --field: #0f0e0c;
-  --line: rgba(255, 255, 255, 0.09);
-  --line-2: rgba(255, 255, 255, 0.15);
+  /* Navy + lavender palette (shared with components/lavender.module.css) */
+  --navy-900: #1a2342;
+  --navy-800: #1f2a4c;
+  --navy-700: #2a3760;
+  --slate-500: #5b6a92;
+  --lav-500: #b9b6ec;
+  --lav-400: #c8c5f2;
+  --lav-300: #d8d6f5;
+  --lav-100: #eeedfb;
+  --mist-200: #e7e9f2;
+  --mist-100: #f3f4f9;
+  --fg: #1b2240;
+  --muted: #7a7f98;
+  --border: #d9dbe6;
+  --script: var(--font-great-vibes), cursive;
+  --wrap: min(1280px, 92%);
 
-  /* cream bands */
-  --cream: #fcf8f1;
-  --cream-2: #f6efe4;
+  /* surfaces (light) */
+  --bg: #ffffff;
+  --bg-soft: #f3f4f9;
+  --card: #f3f4f9;
+  --card-2: #eeedfb;
+  --field: #ffffff;
+  --line: rgba(27, 34, 64, 0.1);
+  --line-2: rgba(27, 34, 64, 0.2);
 
-  /* accents */
-  --peach: #fadcb9;
-  --peach-hover: #ffe6c9;
-  --gold: #d9c29b;
-  --gold-soft: #ecd8ae;
-  --star: #f2b53c;
+  /* soft bands (were cream) */
+  --cream: #eeedfb;
+  --cream-2: #f3f4f9;
+
+  /* accents (names kept from the old theme so every rule picks them up) */
+  --peach: #c8c5f2; /* primary button: lavender */
+  --peach-hover: #d8d6f5;
+  --gold: #5b6a92; /* eyebrows, small accents: slate */
+  --gold-soft: #2a3760; /* accent words / hovers on light: navy */
+  --star: #5b6a92;
 
   /* text */
-  --text: #f6f2ec;
-  --text-2: rgba(246, 242, 236, 0.76);
-  --text-3: rgba(246, 242, 236, 0.5);
-  --ink: #14110d;
-  --ink-2: #4b4237;
-  --ink-3: #8a7f70;
+  --text: #1b2240;
+  --text-2: rgba(27, 34, 64, 0.74);
+  --text-3: rgba(27, 34, 64, 0.52);
+  --ink: #1b2240;
+  --ink-2: #3a4060;
+  --ink-3: #7a7f98;
 
   /* type */
-  --serif: var(--font-serif), "Times New Roman", Times, serif;
-  --sans: var(--font-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --sans: var(--font-jost), "Helvetica Neue", Arial, sans-serif;
 
   /* fluid type: value at 390px → value at 1280px (clamped) */
   --fs-hero: clamp(34px, 5.17vw + 13.8px, 80px);
-  --fs-h1: clamp(30px, 4.6vw + 12px, 72px);
+  --fs-h1: clamp(30px, 4.2vw + 12px, 64px);
   --fs-h1-split: clamp(30px, 2.6vw + 20px, 52px);
   --fs-lead: clamp(14px, 0.18vw + 13.3px, 18px);
 
-  /* Photo grading: gives the photos the warm, cinematic look from the mock-ups.
-     Set either to `none` to show photos exactly as exported. */
-  --grade-hero: sepia(0.46) saturate(1.1) brightness(0.84) contrast(1.08);
-  --grade-home: sepia(0.5) saturate(1.05) brightness(0.78) contrast(1.1); /* Home hero: a touch darker */
-  --grade-tint: rgba(196, 118, 46, 0.3); /* amber wash over hero-style photos */
-  --grade-card: sepia(0.14) saturate(1.05) contrast(1.03);
+  /* Photo grading is off: photos show bright, exactly as exported. */
+  --grade-hero: none;
+  --grade-home: none;
+  --grade-tint: transparent;
+  --grade-card: none;
 
   --gutter: clamp(20px, 6.25vw, 80px);
-  --header-h: 68px;
+  --header-h: 24px;
   --radius-btn: 10px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 @media (min-width: 1024px) {
   :root {
-    --header-h: 104px;
+    --header-h: 48px;
   }
 }
 
@@ -441,7 +457,7 @@ figure {
   transition: background 0.35s var(--ease), border-color 0.35s var(--ease), backdrop-filter 0.35s;
 }
 .header.is-scrolled {
-  background: rgba(11, 10, 8, 0.82);
+  background: rgba(26, 35, 66, 0.82);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   border-color: var(--line);
@@ -729,8 +745,8 @@ figure {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(11, 10, 8, 0.55) 0%, rgba(11, 10, 8, 0) 20%),
-    linear-gradient(180deg, rgba(11, 10, 8, 0) 28%, rgba(11, 10, 8, 0.72) 58%, var(--bg) 96%);
+  background: linear-gradient(180deg, rgba(26, 35, 66, 0.55) 0%, rgba(26, 35, 66, 0) 20%),
+    linear-gradient(180deg, rgba(26, 35, 66, 0) 28%, rgba(26, 35, 66, 0.72) 58%, var(--bg) 96%);
 }
 .hero__eyebrow {
   font-size: 9.5px;
@@ -895,16 +911,16 @@ figure {
     padding: clamp(150px, 14.3vw, 200px) 0 clamp(30px, 3.2vw, 42px);
   }
   .hero__shade {
-    background: linear-gradient(180deg, rgba(11, 10, 8, 0.62) 0%, rgba(11, 10, 8, 0) 20%),
+    background: linear-gradient(180deg, rgba(26, 35, 66, 0.62) 0%, rgba(26, 35, 66, 0) 20%),
       linear-gradient(
         90deg,
         var(--bg) 0%,
-        rgba(11, 10, 8, 0.93) 26%,
-        rgba(11, 10, 8, 0.55) 44%,
-        rgba(11, 10, 8, 0.1) 62%,
-        rgba(11, 10, 8, 0) 100%
+        rgba(26, 35, 66, 0.93) 26%,
+        rgba(26, 35, 66, 0.55) 44%,
+        rgba(26, 35, 66, 0.1) 62%,
+        rgba(26, 35, 66, 0) 100%
       ),
-      linear-gradient(0deg, rgba(11, 10, 8, 0.55) 0%, rgba(11, 10, 8, 0) 22%);
+      linear-gradient(0deg, rgba(26, 35, 66, 0.55) 0%, rgba(26, 35, 66, 0) 22%);
   }
   .hero__eyebrow {
     font-size: 13px;
@@ -986,7 +1002,7 @@ figure {
   aspect-ratio: 62 / 68;
   border-radius: 9px;
   overflow: hidden;
-  background: #2a221b;
+  background: var(--mist-200);
   box-shadow: 0 8px 18px -12px rgba(40, 25, 8, 0.5);
 }
 .svc-card__img .photo {
@@ -1141,8 +1157,8 @@ figure {
   aspect-ratio: 4 / 5;
   border-radius: 14px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: #17130f;
+  border: 1px solid var(--border);
+  background: var(--mist-200);
 }
 .feature-card .photo {
   transition: transform 0.8s var(--ease);
@@ -1154,7 +1170,7 @@ figure {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 52%, rgba(8, 6, 4, 0.82) 100%);
+  background: linear-gradient(180deg, transparent 52%, rgba(26, 35, 66, 0.82) 100%);
   pointer-events: none;
 }
 .feature-card__label {
@@ -1209,7 +1225,7 @@ figure {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, rgba(11, 10, 8, 0) 30%, rgba(11, 10, 8, 0.7) 100%);
+  background: linear-gradient(90deg, rgba(26, 35, 66, 0) 30%, rgba(26, 35, 66, 0.7) 100%);
 }
 .showreel__inner {
   display: grid;
@@ -1394,7 +1410,7 @@ figure {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, rgba(11, 10, 8, 0.9) 0%, rgba(11, 10, 8, 0.55) 60%, rgba(11, 10, 8, 0.25) 100%);
+  background: linear-gradient(90deg, rgba(26, 35, 66, 0.9) 0%, rgba(26, 35, 66, 0.55) 60%, rgba(26, 35, 66, 0.25) 100%);
 }
 .cta h2 {
   max-width: 14em;
@@ -1440,7 +1456,7 @@ figure {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(11, 10, 8, 0.55) 0%, rgba(11, 10, 8, 0.05) 22%, rgba(11, 10, 8, 0.55) 58%, var(--bg) 100%);
+  background: linear-gradient(180deg, rgba(26, 35, 66, 0.55) 0%, rgba(26, 35, 66, 0.05) 22%, rgba(26, 35, 66, 0.55) 58%, var(--bg) 100%);
 }
 .page-hero h1 {
   margin-top: 14px;
@@ -1464,9 +1480,9 @@ figure {
     padding: clamp(160px, 16vw, 214px) 0 clamp(54px, 5vw, 66px);
   }
   .page-hero__shade {
-    background: linear-gradient(180deg, rgba(11, 10, 8, 0.6) 0%, rgba(11, 10, 8, 0) 18%),
-      linear-gradient(90deg, var(--bg) 0%, rgba(11, 10, 8, 0.88) 30%, rgba(11, 10, 8, 0.3) 62%, rgba(11, 10, 8, 0.1) 100%),
-      linear-gradient(0deg, var(--bg) 0%, rgba(11, 10, 8, 0) 20%);
+    background: linear-gradient(180deg, rgba(26, 35, 66, 0.6) 0%, rgba(26, 35, 66, 0) 18%),
+      linear-gradient(90deg, var(--bg) 0%, rgba(26, 35, 66, 0.88) 30%, rgba(26, 35, 66, 0.3) 62%, rgba(26, 35, 66, 0.1) 100%),
+      linear-gradient(0deg, var(--bg) 0%, rgba(26, 35, 66, 0) 20%);
   }
   .page-hero__lead {
     margin-top: 28px;
@@ -1532,7 +1548,7 @@ figure {
   aspect-ratio: 4 / 3.5;
   border-radius: 10px;
   overflow: hidden;
-  background: #2a221b;
+  background: var(--mist-200);
 }
 @media (min-width: 640px) {
   .people {
@@ -1598,7 +1614,7 @@ figure {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(11, 10, 8, 0) 25%, rgba(11, 10, 8, 0.78) 100%);
+  background: linear-gradient(180deg, rgba(26, 35, 66, 0) 25%, rgba(26, 35, 66, 0.78) 100%);
 }
 .studio-band h2 {
   margin-top: 12px;
@@ -1646,7 +1662,7 @@ figure {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, var(--bg) 0%, rgba(11, 10, 8, 0.45) 40%, rgba(11, 10, 8, 0.72) 100%);
+  background: linear-gradient(180deg, var(--bg) 0%, rgba(26, 35, 66, 0.45) 40%, rgba(26, 35, 66, 0.72) 100%);
 }
 .quote blockquote {
   margin: 0;
@@ -1673,8 +1689,8 @@ figure {
   aspect-ratio: 4 / 3;
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: #17130f;
+  border: 1px solid var(--border);
+  background: var(--mist-200);
 }
 .service-card .photo {
   transition: transform 0.8s var(--ease);
@@ -1686,7 +1702,7 @@ figure {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(8, 6, 4, 0) 40%, rgba(8, 6, 4, 0.82) 100%);
+  background: linear-gradient(180deg, rgba(26, 35, 66, 0) 40%, rgba(26, 35, 66, 0.82) 100%);
   pointer-events: none;
 }
 .service-card__foot {
@@ -1782,7 +1798,7 @@ figure {
   align-items: center;
   gap: 10px;
   padding: 12px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--card);
 }
@@ -1793,8 +1809,8 @@ figure {
   width: 38px;
   height: 38px;
   border-radius: 9px;
-  background: #0e0c09;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--lav-100);
+  border: 1px solid var(--border);
   color: var(--gold);
 }
 .addl-card__icon svg {
@@ -1884,7 +1900,7 @@ figure {
   object-position: 50% 40%;
 }
 .portfolio-hero .page-hero__shade {
-  background: linear-gradient(180deg, rgba(11, 10, 8, 0.5) 0%, rgba(11, 10, 8, 0) 25%, var(--bg) 100%);
+  background: linear-gradient(180deg, rgba(26, 35, 66, 0.5) 0%, rgba(26, 35, 66, 0) 25%, var(--bg) 100%);
 }
 @media (min-width: 1024px) {
   .portfolio-hero .bg-photo,
@@ -1892,8 +1908,8 @@ figure {
     height: clamp(460px, 42vw, 560px);
   }
   .portfolio-hero .page-hero__shade {
-    background: linear-gradient(90deg, var(--bg) 0%, rgba(11, 10, 8, 0.6) 40%, rgba(11, 10, 8, 0.15) 100%),
-      linear-gradient(180deg, rgba(11, 10, 8, 0.5) 0%, rgba(11, 10, 8, 0) 25%, var(--bg) 100%);
+    background: linear-gradient(90deg, var(--bg) 0%, rgba(26, 35, 66, 0.6) 40%, rgba(26, 35, 66, 0.15) 100%),
+      linear-gradient(180deg, rgba(26, 35, 66, 0.5) 0%, rgba(26, 35, 66, 0) 25%, var(--bg) 100%);
   }
 }
 .filters {
@@ -1905,9 +1921,9 @@ figure {
 .chip {
   height: 34px;
   padding: 0 14px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.03);
+  background: #ffffff;
   font: 500 12px/1 var(--sans);
   color: var(--text);
   transition: background 0.25s, color 0.25s, border-color 0.25s;
@@ -1965,8 +1981,8 @@ figure {
   aspect-ratio: var(--ratio, 1.15);
   border-radius: 7px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: #17130f;
+  border: 1px solid var(--border);
+  background: var(--mist-200);
   animation: tile-in 0.55s var(--ease) both;
   animation-delay: var(--d, 0s);
 }
@@ -1980,7 +1996,7 @@ figure {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 60%, rgba(8, 6, 4, 0.35));
+  background: linear-gradient(180deg, transparent 60%, rgba(26, 35, 66, 0.35));
   opacity: 0;
   transition: opacity 0.4s;
 }
@@ -2046,7 +2062,7 @@ figure {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(6, 5, 4, 0.96);
+  background: rgba(26, 35, 66, 0.96);
   animation: fade 0.25s var(--ease);
   touch-action: pan-y;
 }
@@ -2083,7 +2099,7 @@ figure {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: rgba(11, 10, 8, 0.62);
+  background: rgba(26, 35, 66, 0.62);
   border: 1px solid var(--line-2);
   color: #fff;
   backdrop-filter: blur(6px);
@@ -2102,7 +2118,7 @@ figure {
   height: 46px;
   border-radius: 50%;
   border: 1px solid var(--line-2);
-  background: rgba(11, 10, 8, 0.6);
+  background: rgba(26, 35, 66, 0.6);
   color: #fff;
   transition: background 0.25s, color 0.25s;
 }
@@ -2201,7 +2217,7 @@ figure {
   justify-content: space-between;
   gap: 22px;
   padding: 22px 20px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--card-2);
 }
@@ -2209,7 +2225,7 @@ figure {
   position: relative;
   font-size: 15px;
   line-height: 1.65;
-  color: rgba(246, 242, 236, 0.92);
+  color: var(--text);
 }
 .review__quote::before {
   content: "\201C";
@@ -2217,7 +2233,7 @@ figure {
   margin-right: 5px;
   font: 700 26px/0 var(--serif);
   vertical-align: -0.18em;
-  color: rgba(246, 242, 236, 0.85);
+  color: var(--slate-500);
 }
 .review__who {
   display: flex;
@@ -2232,8 +2248,8 @@ figure {
   inset: 0;
   display: grid;
   place-items: center;
-  background: radial-gradient(120% 120% at 30% 20%, #3a2d21, #1a1510);
-  color: var(--gold);
+  background: var(--lav-300);
+  color: var(--navy-800);
   font: 400 17px/1 var(--serif);
   letter-spacing: 0.06em;
 }
@@ -2245,7 +2261,7 @@ figure {
   border-radius: 50%;
   overflow: hidden;
   border: 2px solid rgba(255, 255, 255, 0.85);
-  background: #2a221b;
+  background: var(--lav-300);
 }
 .review__name {
   font: 600 14.5px/1.2 var(--sans);
@@ -2328,7 +2344,7 @@ figure {
   aspect-ratio: 278 / 152;
   border-radius: 9px;
   overflow: hidden;
-  background: #2a221b;
+  background: var(--mist-200);
 }
 .post__img .photo {
   transition: transform 0.8s var(--ease);
@@ -2485,7 +2501,7 @@ figure {
   width: 100%;
   height: 46px;
   padding: 0 16px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--field);
   color: var(--text);
@@ -2495,15 +2511,15 @@ figure {
   -webkit-appearance: none;
 }
 .field::placeholder {
-  color: rgba(246, 242, 236, 0.42);
+  color: var(--muted);
 }
 .field:hover {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: var(--slate-500);
 }
 .field:focus {
   outline: none;
   border-color: var(--gold);
-  background: #131210;
+  background: #ffffff;
 }
 textarea.field {
   height: 108px;
@@ -2526,7 +2542,7 @@ textarea.field {
 }
 select.field {
   padding-right: 42px;
-  color: rgba(246, 242, 236, 0.42);
+  color: var(--muted);
 }
 select.field.has-value {
   color: var(--text);
@@ -2591,7 +2607,7 @@ select.field option {
   display: grid;
   grid-template-columns: 1fr;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--field);
 }
@@ -2697,7 +2713,7 @@ select.field option {
 }
 .facility {
   padding: 18px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--card);
 }
@@ -2728,8 +2744,8 @@ select.field option {
   aspect-ratio: 4 / 3;
   border-radius: 10px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  background: #17130f;
+  border: 1px solid var(--border);
+  background: var(--mist-200);
 }
 @media (min-width: 640px) {
   .facilities__grid {
@@ -2803,7 +2819,7 @@ select.field option {
   overflow: hidden;
 }
 .dialog::backdrop {
-  background: rgba(6, 5, 4, 0.88);
+  background: rgba(26, 35, 66, 0.88);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
 }
@@ -2869,4 +2885,139 @@ select.field option {
     margin-inline: auto;
     padding-inline: var(--gutter);
   }
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   NAVY + LAVENDER THEME (Dec 2026)
+   The tokens at the top are light now. Photo-backed bands below stay dark:
+   they get the navy gradient of the home hero and white text, so the
+   rules above that blend into var(--bg) melt into navy instead of black.
+   ════════════════════════════════════════════════════════════════════════ */
+.page-hero,
+.studio-band,
+.quote,
+.cta,
+.showreel,
+.lightbox,
+.dialog {
+  --bg: #2a3760;
+  --text: #ffffff;
+  --text-2: rgba(255, 255, 255, 0.82);
+  --text-3: rgba(255, 255, 255, 0.6);
+  --gold: #c8cbe0;
+  --gold-soft: #b9b6ec;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-2: rgba(255, 255, 255, 0.4);
+  color: var(--text);
+}
+.page-hero,
+.cta {
+  background: linear-gradient(100deg, #2a3760 0%, #34436d 38%, #5b6a92 70%, #8f9cc0 100%);
+}
+.studio-band,
+.quote {
+  background: var(--navy-800);
+}
+/* The header now sits in the page flow (sticky), so heroes need far less top padding. */
+.page-hero {
+  padding-top: 56px;
+}
+@media (min-width: 640px) {
+  .page-hero {
+    padding-top: 72px;
+  }
+}
+@media (min-width: 1024px) {
+  .page-hero {
+    padding-top: clamp(80px, 8vw, 120px);
+  }
+}
+/* Gentler shade: photos stay bright, the navy only sits behind the text. */
+.page-hero__shade {
+  background: linear-gradient(180deg, rgba(42, 55, 96, 0) 40%, rgba(42, 55, 96, 0.85) 100%);
+}
+@media (min-width: 1024px) {
+  .page-hero__shade {
+    background: linear-gradient(90deg, #2a3760 0%, rgba(42, 55, 96, 0.75) 30%, rgba(42, 55, 96, 0) 60%);
+  }
+}
+
+/* Headings everywhere: Playfair, normal weight */
+h1,
+h2,
+h3 {
+  font-weight: 400;
+}
+
+/* Buttons: pill-shaped, uppercase, like the home page */
+.btn {
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+@media (min-width: 1024px) {
+  .btn {
+    border-radius: 999px;
+    font-size: 12px;
+  }
+  .btn--lg {
+    border-radius: 999px;
+    font-size: 13px;
+  }
+}
+.btn--peach,
+.btn--peach:hover {
+  color: var(--fg);
+}
+.btn--peach:hover {
+  box-shadow: 0 10px 26px -10px rgba(42, 55, 96, 0.35);
+}
+.btn--black {
+  background: var(--navy-900);
+}
+.btn--black:hover {
+  background: var(--navy-700);
+}
+.btn--outline {
+  border-color: var(--fg);
+}
+
+/* Cards and surfaces that were dark-on-dark */
+.photo-empty {
+  background: linear-gradient(160deg, var(--mist-200) 0%, var(--lav-100) 100%);
+}
+.photo-empty__label {
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--slate-500);
+}
+.bg-photo .photo-empty {
+  background: transparent;
+}
+
+/* Text on photo cards stays white */
+.service-card {
+  color: #fff;
+}
+
+/* Portfolio: the gallery lives inside its hero, so this hero is light —
+   a soft lavender wash instead of the (very dark) background photo. */
+.portfolio-hero {
+  --bg: #ffffff;
+  --text: var(--fg);
+  --text-2: rgba(27, 34, 64, 0.74);
+  --text-3: rgba(27, 34, 64, 0.52);
+  --gold: var(--slate-500);
+  --gold-soft: var(--navy-700);
+  --line: rgba(27, 34, 64, 0.1);
+  --line-2: rgba(27, 34, 64, 0.2);
+  background: linear-gradient(180deg, var(--lav-100) 0, #fff 460px);
+}
+.portfolio-hero .bg-photo,
+.portfolio-hero .page-hero__shade {
+  display: none;
+}
+.chip[aria-pressed="true"] {
+  color: var(--fg);
 }

@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Tinos } from 'next/font/google';
 import { Toaster } from 'sonner';
 import './globals.css';
 import Header from '@/components/layout/Header';
@@ -8,19 +7,7 @@ import SiteChrome from '@/components/layout/SiteChrome';
 import RevealObserver from '@/components/layout/RevealObserver';
 import { site } from '@/lib/site';
 
-// Headings: a Times-style serif, matching the design mock-ups.
-const serif = Tinos({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  variable: '--font-serif',
-  display: 'swap',
-});
-
-const sans = Inter({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-});
+import { fontVars } from '@/components/layout/fonts';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -40,14 +27,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0b0a08',
-  colorScheme: 'dark',
+  themeColor: '#1a2342',
+  colorScheme: 'light',
   viewportFit: 'cover',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={fontVars}>
       <body>
         <SiteChrome header={<Header />} footer={<Footer />}>
           {children}
@@ -57,9 +44,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           position="top-center"
           toastOptions={{
             style: {
-              background: '#1b1813',
-              border: '1px solid rgba(255,255,255,0.12)',
-              color: '#f6f2ec',
+              background: '#ffffff',
+              border: '1px solid #d9dbe6',
+              color: '#1b2240',
               fontFamily: 'var(--font-sans)',
             },
           }}
